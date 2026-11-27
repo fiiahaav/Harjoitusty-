@@ -1,0 +1,64 @@
+class TrieNode:
+    """Yksittäinen solmu Trie-tietorakenteessa"""
+
+    def __init__(self):
+        self.lapset = {}
+        self.on_sana = False
+
+
+class Trie:
+    """Trie-tietorakenne sanojen tallentamiseen"""
+
+    def __init__(self):
+        self.juuri = TrieNode()
+
+    def lisaa_sana(self, sana):
+        """Lisää sanan Trie-tietorakenteeseen"""
+
+        nykyinen = self.juuri
+
+        for kirjain in sana:
+            if kirjain not in nykyinen.lapset:
+                nykyinen.lapset[kirjain] = TrieNode()
+
+            nykyinen = nykyinen.lapset[kirjain]
+
+        nykyinen.on_sana = True
+
+    def etsi_sana(self, sana):
+        """Etsii sanan Trie-tietorakenteesta"""
+        nykyinen = self.juuri
+
+        for kirjain in sana:
+            if kirjain not in nykyinen.lapset:
+                return False
+
+            nykyinen = nykyinen.lapset[kirjain]
+
+        return nykyinen.on_sana
+
+    def __iter__(self):
+        self._sanat = self._hae_sanat(self.juuri)
+        self._indeksi = 0
+        return self
+
+    def __next__(self):
+        if self._indeksi >= len(self._sanat):
+            raise StopIteration
+
+        sana = self._sanat[self._indeksi]
+        self._indeksi += 1
+
+        return sana
+
+    def _hae_sanat(self, solmu, alku=""):
+        """Käy Trien sanat läpi syvyyshaulla."""
+        sanat = []
+
+        if solmu.on_sana:
+            sanat.append(alku)
+
+        for kirjain, lapsi in sorted(solmu.lapset.items()):
+            sanat.extend(self._hae_sanat(lapsi, alku + kirjain))
+
+        return sanat
