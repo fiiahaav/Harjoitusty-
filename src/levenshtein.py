@@ -42,3 +42,19 @@ def laske_etaisyys(sana1, sana2):
                 )
 
     return taulukko[rivit - 1][sarakkeet - 1]
+
+def laske_seuraava_rivi(syote, edellinen_rivi, kirjain):
+    """Laskee etäisyystaulukon seuraavan rivin yhdelle kirjaimelle."""
+
+    uusi_rivi = [edellinen_rivi[0] + 1]
+
+    for j in range(1, len(syote) + 1):
+        kustannus = 0 if syote[j - 1] == kirjain else 1
+
+        uusi_rivi.append(min(
+            uusi_rivi[j - 1] + 1,
+            edellinen_rivi[j] + 1,
+            edellinen_rivi[j - 1] + kustannus
+        ))
+
+    return uusi_rivi

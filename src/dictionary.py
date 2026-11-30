@@ -1,4 +1,6 @@
 from trie import Trie
+from levenshtein import laske_etaisyys
+import heapq
 
 def lue_sanakirja():
     """Lukee sanakirjan ja tallentaa sanat Trie-rakenteeseen."""
@@ -21,6 +23,5 @@ def etsi_parhaat_ehdotukset(syote, sanat, maara=5):
         etaisyys = laske_etaisyys(syote, sana)
         ehdotukset.append((etaisyys, sana))
 
-    ehdotukset.sort()
-
-    return ehdotukset[:maara]
+    
+    return heapq.nsmallest(maara, ehdotukset)
