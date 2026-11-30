@@ -3,6 +3,14 @@ from dictionary import lue_sanakirja, etsi_parhaat_ehdotukset
 
 def main():
     sanat = lue_sanakirja()
+    print("Sanoja Trie-rakenteessa:", len(list(sanat)))
+    print("Trien ensimmäiset sanat:")
+
+    for i, sana in enumerate(sanat):
+        print(sana)
+
+        if i == 9:
+            break
 
     syote = input("Anna sana: ")
 
@@ -10,8 +18,8 @@ def main():
 
     print("\nTarkoititko:")
 
-    for i, (_, sana) in enumerate(ehdotukset, start=1):
-        print(f"{i}. {sana}")
+    for etaisyys, sana in ehdotukset:
+        print(f"{sana} (etäisyys: {etaisyys})")
 
 
 if __name__ == "__main__":

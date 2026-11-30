@@ -26,3 +26,28 @@ def test_trie_iterointi():
     sanat = list(trie)
 
     assert sanat == ["kissa", "koira", "koti"]
+
+def test_trien_rakenne():
+    trie = Trie()
+
+    sanat = [
+        "kissa",
+        "kissat",
+        "kissan",
+        "kissoja",
+        "kisa",
+        "kisaaja",
+        "koira",
+        "koirat",
+        "auto",
+        "bussi"
+    ]
+
+    for sana in sanat:
+        trie.lisaa_sana(sana)
+
+    print(str(trie))
+
+    assert trie.etsi_sana("kissa")
+    assert trie.etsi_sana("koira")
+    assert trie.etsi_sana("bussi")

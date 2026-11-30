@@ -62,3 +62,18 @@ class Trie:
             sanat.extend(self._hae_sanat(lapsi, alku + kirjain))
 
         return sanat
+
+    def __str__(self):
+        """Palauttaa Trien rakenteen ja solmujen frekvenssit."""
+
+        osat = []
+
+        def kay_lapi(solmu, alku=""):
+            osat.append(f"{alku}:{len(solmu.lapset)}")
+
+            for kirjain, lapsi in sorted(solmu.lapset.items()):
+                kay_lapi(lapsi, alku + kirjain)
+
+        kay_lapi(self.juuri)
+
+        return " | ".join(osat)
