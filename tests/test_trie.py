@@ -46,8 +46,18 @@ def test_trien_rakenne():
     for sana in sanat:
         trie.lisaa_sana(sana)
 
-    print(str(trie))
+    rakenne = str(trie)
 
+    # Juuresta pitäisi lähteä vain kolme haaraa:
+    # a, b ja k
+    assert ":3" in rakenne
+
+    # Tarkistetaan että sanat löytyvät edelleen
     assert trie.etsi_sana("kissa")
     assert trie.etsi_sana("koira")
     assert trie.etsi_sana("bussi")
+
+    # Tarkistetaan että yhteisiä alkuosia oikeasti syntyy
+    assert "kis" in rakenne
+    assert "kissa" in rakenne
+    assert "koi" in rakenne

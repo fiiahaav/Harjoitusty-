@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanatarkastaja</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Sanatarkastaja</h1>
+
+        <p class="subtitle">
+            Kirjoita sana ja löydä lähimmät oikeinkirjoitusvaihtoehdot.
+        </p>
+
+        <form method="POST">
+
+    <input
+        type="text"
+        name="sana"
+        placeholder="Kirjoita sana..."
+        value="{{ syote }}"
+        autofocus
+    >
+
+    <div class="options-container">
+
+        <label for="maara">Korjausehdotusten määrä:</label>
+
+        <select name="maara" id="maara">
+            <option value="5" {% if maara == 5 %}selected{% endif %}>
+                5 vaihtoehtoa
+            </option>
+
+            <option value="10" {% if maara == 10 %}selected{% endif %}>
+                10 vaihtoehtoa
+            </option>
+
+            <option value="15" {% if maara == 15 %}selected{% endif %}>
+                15 vaihtoehtoa
+            </option>
+        </select>
+
+    </div>
+
+    <button type="submit">Tarkista sana</button>
+
+</form>
+
+        {% if ehdotukset %}
+            <section class="results">
+                <h2>Tarkoititko jotakin seuraavista?</h2>
+
+                {% for etaisyys, sana in ehdotukset %}
+                    <div class="suggestion">
+                        <span>{{ sana }}</span>
+                        <span class="distance">
+                            Etäisyys: {{ etaisyys }}
+                        </span>
+                    </div>
+                {% endfor %}
+            </section>
+        {% endif %}
+
+    </main>
+
+</body>
+</html>
