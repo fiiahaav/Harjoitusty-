@@ -17,12 +17,24 @@ Asenna riippuvuudet, projektissa käytetään poetrya
 
 `poetry install`
 
-Projektin käyttöliittymä on vasta komentirivitasolla, joten käynnistä ohjelma projektin juurikansiosta:
+Käynnistä Flask-sovellus:
 
-`poetry run python3 src/main.py`
+`poetry run python src/app.py`
 
 
-Sovelluksen yksikkötestejä pääsee ajamaan komennolla:
+Kun sovellus käynnistyy, avaa selaimessa osoite:
+
+`http://127.0.0.1:5000`
+
+
+
+
+
+- Sovelluksessa käyttäjä voi syöttää sanan, valita näytettävien korjausehdotusten määrän ja tarkastella etäisyyksiä damerau-Levenshtein etäisyyden perusteella. 
+
+
+## Testaus
+Projektin yksikkötestit voidaan suorittaa komennolla: 
 
 `poetry run pytest`
 
