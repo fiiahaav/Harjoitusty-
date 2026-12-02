@@ -7,9 +7,9 @@ Projektissa toteutetaan suomenkielinen kirjoitusvirheiden korjaaja, joka hyödyn
 ## Dokumentaatio
 - [Määrittelydokumentti](maarittelydokumentti.md)
 - [Testausdokumentti](testausdokumentti.md)
-- [Viikko 3](Viikkoraportti3.md)
-- [Viikko 5](Viikkoraporttti5.md)
-- [Viikko 6](Viikkoraportti6.md)
+- [Viikko 3](documentation/Viikkoraportti3.md)
+- [Viikko 5](documentation/Viikkoraportti5.md)
+- [Viikko 6](documentation/Viikkoraportti6.md)
   
 
   
