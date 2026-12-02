@@ -1,4 +1,4 @@
-# Viikkoraportti 4
+# Viikkoraportti 5
 
 Viikon aikana olen jatkanut kirjoitusvirheiden korjaajan kehittämistä. Olen toteuttanut projektiin oman Trie-tietorakenteen, johon voidaan tallentaa sanoja kirjain kerrallaan. Trie sisältää tällä hetkellä sanojen lisäämiseen ja etsimiseen tarvittavat metodit.
 
