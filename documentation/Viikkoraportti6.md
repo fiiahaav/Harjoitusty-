@@ -27,4 +27,5 @@ Lisäksi tarkoituksena on viimeistellä toteutusdokumentti, testausdokumentti se
 - Pylint-tarkastukset ja koodin laadun parantaminen 2 h
 - Testikattavuuden mittaaminen coverage-työkalulla sekä testausdokumentin aloittaminen 2 h 
 - README-tiedoston päivittäminen ja projektin dokumentaation viimeistely, 1 h
+- Tiedostojen siirtäminen oikeaan paikkaan ja dokumenttien tarkistaminen 0,5 h
 
