@@ -1,3 +1,5 @@
+"""Flask-käyttöliittymä sanatarkastajalle."""
+
 from flask import Flask, render_template, request
 
 from dictionary import lue_sanakirja, etsi_parhaat_ehdotukset
@@ -14,6 +16,8 @@ sanat = lue_sanakirja()
 
 @app.route("/", methods=["GET", "POST"])
 def index():
+    """Käsittelee etusivun pyynnöt."""
+
     ehdotukset = []
     syote = ""
     virhe = ""
@@ -52,3 +56,4 @@ def index():
 
 if __name__ == "__main__":
     app.run(debug=True)
+    

@@ -1,7 +1,11 @@
+"""Komentorivikäyttöliittymä sanatarkastajalle."""
+
 from dictionary import lue_sanakirja, etsi_parhaat_ehdotukset
 
 
 def main():
+    """Käynnistää komentorivikäyttöliittymän."""
+
     sanat = lue_sanakirja()
 
 

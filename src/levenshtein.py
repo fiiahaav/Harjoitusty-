@@ -1,4 +1,8 @@
+"""Damerau-Levenshtein-etäisyyden laskenta."""
+
 def laske_etaisyys(sana1, sana2):
+    """Laskee kahden sanan välisen Damerau-Levenshtein-etäisyyden."""
+
     rivit = len(sana1) + 1
     sarakkeet = len(sana2) + 1
 
@@ -30,7 +34,7 @@ def laske_etaisyys(sana1, sana2):
                 taulukko[i - 1][j - 1] + kustannus  # korvaus
             )
 
-            if ( 
+            if (
                 i > 1
                 and j > 1
                 and sana1[i - 1] == sana2[j - 2]

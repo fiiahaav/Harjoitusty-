@@ -1,3 +1,5 @@
+"""Trie-tietorakenteen toteutus."""
+
 class TrieNode:
     """Yksittäinen solmu Trie-tietorakenteessa"""
 
@@ -81,19 +83,3 @@ class Trie:
     def lapset(self, solmu):
         """Palauttaa solmun lapsisolmut."""
         return solmu.lapset.items()
-
-    def laske_seuraava_rivi(syote, edellinen_rivi, kirjain):
-        """Laskee etäisyydet uuden etuliitteen perusteella."""
-
-        uusi_rivi = [edellinen_rivi[0] + 1]
-
-        for j in range(1, len(syote) + 1):
-            kustannus = 0 if syote[j - 1] == kirjain else 1
-
-            uusi_rivi.append(min(
-                uusi_rivi[j - 1] + 1,
-                edellinen_rivi[j] + 1,
-                edellinen_rivi[j - 1] + kustannus
-            ))
-
-        return uusi_rivi
