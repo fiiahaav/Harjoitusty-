@@ -29,3 +29,6 @@ Lisäksi tarkoituksena on viimeistellä toteutusdokumentti, testausdokumentti se
 - README-tiedoston päivittäminen ja projektin dokumentaation viimeistely, 1 h
 - Tiedostojen siirtäminen oikeaan paikkaan ja dokumenttien tarkistaminen 0,5 h
 
+Yhteensä: 
+5,5 h
+
