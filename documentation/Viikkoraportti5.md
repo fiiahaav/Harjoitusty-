@@ -26,3 +26,5 @@ Yksikkötestausta tullaan laajentamaan kattamaan myös sanakirjan lataaminen ja 
 
 27.11. Trien yhdistäminen sanakirja-aineistoon ja toiminnallisuuden testaaminen, 2 h.
 28.11. Yksikkötestien laajentaminen ja projektin dokumentaation päivittäminen, 2 h.
+
+Yhteensä: 11 h
