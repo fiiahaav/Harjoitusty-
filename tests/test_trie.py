@@ -61,3 +61,59 @@ def test_trien_rakenne():
     assert "kis" in rakenne
     assert "kissa" in rakenne
     assert "koi" in rakenne
+    
+def test_tyhja_trie():
+    trie = Trie()
+
+    assert list(trie) == []
+
+
+def test_olemattoman_sanan_etsiminen():
+    trie = Trie()
+
+    assert trie.etsi_sana("kissa") is False
+
+
+def test_saman_sanan_lisaaminen_kahdesti():
+    trie = Trie()
+
+    trie.lisaa_sana("kissa")
+    trie.lisaa_sana("kissa")
+
+    assert list(trie) == ["kissa"]
+
+
+def test_yhteinen_alkuosa():
+    trie = Trie()
+
+    trie.lisaa_sana("kissa")
+    trie.lisaa_sana("kissat")
+    trie.lisaa_sana("kissan")
+
+    assert trie.etsi_sana("kissa") is True
+    assert trie.etsi_sana("kissat") is True
+    assert trie.etsi_sana("kissan") is True
+
+    assert trie.etsi_sana("kiss") is False
+
+
+def test_eri_alkuiset_sanat():
+    trie = Trie()
+
+    trie.lisaa_sana("auto")
+    trie.lisaa_sana("bussi")
+    trie.lisaa_sana("koira")
+
+    assert list(trie) == ["auto", "bussi", "koira"]
+
+
+def test_trien_rakenne_yhteisella_alkuosalla():
+    trie = Trie()
+
+    trie.lisaa_sana("kissa")
+    trie.lisaa_sana("kissat")
+
+    assert str(trie) == (
+        ":1 | k:1 | ki:1 | kis:1 | kiss:1 | "
+        "kissa:1 | kissat:0"
+    )
