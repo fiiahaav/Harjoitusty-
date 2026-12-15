@@ -18,6 +18,11 @@
         </p>
 
         <form method="POST">
+            {% if virhe %}
+                <div class="message">
+                    {{ virhe }}
+                </div>
+            {% endif %}
 
     <input
         type="text"
@@ -53,7 +58,11 @@
 
         {% if ehdotukset %}
             <section class="results">
-                <h2>Tarkoititko jotakin seuraavista?</h2>
+                {% if sanatarkistus_oikein %}
+                    <h2>Tarkoititko kuitenkin jotakin näistä?</h2>
+                {% else %}
+                    <h2>Tarkoititko jotakin seuraavista?</h2>
+                {% endif %}
 
                 {% for etaisyys, sana in ehdotukset %}
                     <div class="suggestion">

@@ -22,6 +22,7 @@ def index():
     syote = ""
     virhe = ""
     maara = 5
+    sanatarkistus_oikein = False
 
     if request.method == "POST":
         syote = request.form.get("sana", "").strip().lower()
@@ -35,22 +36,35 @@ def index():
             maara = 5
 
         if not syote:
-            virhe = "Kirjoita ensin sana."
+            virhe = "Et kirjoittanut sanaa. Kirjoita sana tarkistettavaksi."
 
         elif sanat.etsi_sana(syote):
             virhe = "Sana on kirjoitettu oikein!"
+            sanatarkistus_oikein = True
+            ehdotukset = etsi_parhaat_ehdotukset(syote, sanat, maara + 1)
+
+            # Poistetaan käyttäjän kirjoittama sana ehdotuksista
+            ehdotukset = [
+                (etaisyys, sana)
+                for etaisyys, sana in ehdotukset
+                if sana != syote
+            ][:maara]
 
         else:
-            ehdotukset = etsi_parhaat_ehdotukset(
-                syote, sanat, maara
-            )
+            virhe = "Sanaa ei löytynyt sanakirjasta."
+            ehdotukset = etsi_parhaat_ehdotukset(syote, sanat, maara)
+
+    print("DEBUG sana:", syote)
+    print("DEBUG oikein:", sanatarkistus_oikein)
+    print("DEBUG ehdotuksia:", len(ehdotukset))
 
     return render_template(
         "index.html",
         ehdotukset=ehdotukset,
         syote=syote,
         virhe=virhe,
-        maara=maara
+        maara=maara,
+        sanatarkistus_oikein=sanatarkistus_oikein
     )
 
 
