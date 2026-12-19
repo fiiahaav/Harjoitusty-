@@ -1,37 +1,52 @@
 # Testausdokumentti
 
-### Yksikkötestit
-Projektissa käytetään pytest-kirjastoa yksikkötestien suorittamiseen.
+## Yksikkötestit
 
-Damerau-Levenshtein-algoritmille on toteutettu testejä, jotka tarkistavat:
+Projektin testauksessa käytetään pytest-kirjastoa. Testejä on yhteensä 36, ja viimeisimmässä onnistuneessa testiajossa kaikki menivät läpi.
 
-- kahden saman sanan etäisyyden
-- kirjaimen lisäämisen
-- kirjaimen poistamisen
-- kirjaimen korvaamisen
-- vierekkäisten kirjainten vaihtamisen
+Damerau–Levenshtein-algoritmille on toteutettu testejä, jotka tarkistavat kirjaimen lisäämisen, poistamisen, korvaamisen sekä vierekkäisten kirjainten vaihtamisen. Lisäksi testataan tyhjiä merkkijonoja ja suomenkielisiä erikoismerkkejä.
 
-Trie-tietorakenteelle on toteutettu testejä, jotka tarkistavat:
+Esimerkkejä testisyötteistä:
 
-- sanojen lisäämisen
-- sanojen etsimisen
-- Trien iteroinnin
-- Trien rakenteen muodostumisen
+| Syöte 1 | Syöte 2 | Odotettu etäisyys |
+|---|---|---|
+| kissa | kissa | 0 |
+| kissa | kisa | 1 |
+| abc | acb | 1 |
+| käsi | kasi | 1 |
 
-### Testikattavuus
+Trie-tietorakenteelle on toteutettu testejä, jotka tarkistavat sanojen lisäämisen, etsimisen, iteroinnin ja rakenteen muodostumisen. Esimerkiksi sanan `kissa` lisäämisen jälkeen tarkistetaan, että sana löytyy, mutta sen alkuosa `kis` ei löydy kokonaisena sanana.
 
-Testikattavuus mitattu coverage-kirjastolla
+Sanakirjahaun testeissä tarkistetaan lähimpien korjausehdotusten löytyminen, ehdotusten järjestys ja määrä sekä tyhjän sanakirjan käsittely.
 
-Kattavuusraportti luotu komennoilla:
+Flask-käyttöliittymän testeissä tarkistetaan etusivun latautuminen, tyhjän syötteen käsittely, oikein kirjoitetun sanan tunnistaminen sekä korjausehdotusten määrän valinta (5, 10 ja 15).
+
+## Testien suorittaminen
+
+Projektin riippuvuudet asennetaan komennolla:
 
 ```bash
-poetry run coverage run -m pytest
+poetry install
+```
+
+Testit suoritetaan komennolla:
+
+```bash
+poetry run pytest
+```
+
+## Testikattavuus
+
+Testikattavuus on mitattu coverage-kirjastolla seuraavilla komennoilla:
+
+```bash
+poetry run coverage run --branch --source=src -m pytest
 poetry run coverage report -m
 ```
 
-Tulokset:
+Viimeisimmässä raportoidussa mittauksessa kokonaiskattavuus oli 88 %.
 
-<img width="1165" height="438" alt="image" src="https://github.com/user-attachments/assets/9359f75e-0b93-4320-9cfe-ab8f58b2a4f8" />
+<img width="1138" height="503" alt="image" src="https://github.com/user-attachments/assets/dcb324e7-0ef2-46cf-bbaf-cfc2dad41d27" />
 
 
 
