@@ -22,11 +22,11 @@ def lue_sanakirja():
 def etsi_parhaat_ehdotukset(syote, sanat, maara=5):
     """
     Palauttaa lähimmät korjausehdotukset.
-    
+
     Käy Trie-tietorakenteen sanat läpi ja laskee jokaiselle
     Damerau-Levenshtein-etäisyyden käyttäjän syötteeseen.
     """
-    
+
     ehdotukset = []
 
     for sana in sanat:

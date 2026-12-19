@@ -14,6 +14,8 @@ class Trie:
 
     def __init__(self):
         self.juuri = TrieNode()
+        self._sanat = []
+        self._indeksi = 0
 
     def lisaa_sana(self, sana):
         """Lisää sanan Trie-tietorakenteeseen"""
@@ -47,7 +49,7 @@ class Trie:
         Kerää sanat syvyyshaulla ja palauttaa Trie-olion
         iteraattorina.
         """
-        
+
         self._sanat = self._hae_sanat(self.juuri)
         self._indeksi = 0
         return self
