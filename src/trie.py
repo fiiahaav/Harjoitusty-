@@ -4,6 +4,7 @@ class TrieNode:
     """Yksittäinen solmu Trie-tietorakenteessa"""
 
     def __init__(self):
+        """Alustaa solmun lapsisolmut ja sanan päättymistiedon."""
         self.lapset = {}
         self.on_sana = False
 
@@ -40,11 +41,28 @@ class Trie:
         return nykyinen.on_sana
 
     def __iter__(self):
+        """
+        Alustaa Trien sanojen iteroinnin.
+
+        Kerää sanat syvyyshaulla ja palauttaa Trie-olion
+        iteraattorina.
+        """
+        
         self._sanat = self._hae_sanat(self.juuri)
         self._indeksi = 0
         return self
 
     def __next__(self):
+        """
+        Palauttaa seuraavan sanan iteroinnissa.
+
+        Raises:
+            StopIteration: Kun kaikki sanat on käyty läpi.
+
+        Returns:
+            str: Seuraava Triehen tallennettu sana.
+        """
+
         if self._indeksi >= len(self._sanat):
             raise StopIteration
 

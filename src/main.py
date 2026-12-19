@@ -4,10 +4,14 @@ from dictionary import lue_sanakirja, etsi_parhaat_ehdotukset
 
 
 def main():
-    """Käynnistää komentorivikäyttöliittymän."""
+    """
+    Käynnistää komentorivikäyttöliittymän.
+    Lukee suomenkielisen sanakirjan Trie-tietorakenteeseen,
+    vastaanottaa käyttäjän syöttämän sanan ja tulostaa
+    lähimmät korjausehdotukset etäisyyksineen.
+    """
 
     sanat = lue_sanakirja()
-
 
     syote = input("Anna sana: ")
 
