@@ -39,7 +39,7 @@ def index():
             virhe = "Et kirjoittanut sanaa. Kirjoita sana tarkistettavaksi."
 
         elif sanat.etsi_sana(syote):
-            virhe = "Sana löytyy sanakirjasta!"
+            virhe = "Sana on kirjoitettu oikein!"
             sanatarkistus_oikein = True
             ehdotukset = etsi_parhaat_ehdotukset(syote, sanat, maara + 1)
 

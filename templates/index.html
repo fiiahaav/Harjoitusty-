@@ -18,12 +18,7 @@
         </p>
 
         <form method="POST">
-            {% if virhe %}
-                <div class="message">
-                    {{ virhe }}
-                </div>
-            {% endif %}
-
+            
     <input
         type="text"
         name="sana"
@@ -55,6 +50,12 @@
     <button type="submit">Tarkista sana</button>
 
 </form>
+
+{% if virhe %}
+    <div class="message">
+        {{ virhe }}
+    </div>
+{% endif %}
 
         {% if ehdotukset %}
             <section class="results">
