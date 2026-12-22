@@ -2,7 +2,7 @@
 
 ## Yksikkötestit
 
-Projektin testauksessa käytetään pytest-kirjastoa. Testejä on yhteensä 36, ja viimeisimmässä onnistuneessa testiajossa kaikki menivät läpi.
+Projektin testauksessa käytetään pytest-kirjastoa. Testejä on yhteensä 43, ja viimeisimmässä onnistuneessa testiajossa kaikki menivät läpi.
 
 Damerau–Levenshtein-algoritmille on toteutettu testejä, jotka tarkistavat kirjaimen lisäämisen, poistamisen, korvaamisen sekä vierekkäisten kirjainten vaihtamisen. Lisäksi testataan tyhjiä merkkijonoja ja suomenkielisiä erikoismerkkejä.
 
