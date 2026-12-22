@@ -79,3 +79,57 @@ def test_ehdotusten_maaran_valinta(client, maara):
 
     assert response.status_code == 200
     assert f'value="{maara}" selected' in response.get_data(as_text=True)
+
+
+@pytest.mark.parametrize("maara", ["abc", "7"])
+def test_virheellinen_ehdotusmaara(client, maara):
+    """Virheellinen ehdotusmäärä korvataan oletusarvolla 5."""
+    response = client.post(
+        "/",
+        data={"sana": "kisaa", "maara": maara}
+    )
+
+    assert response.status_code == 200
+    assert 'value="5" selected' in response.get_data(as_text=True)
+
+
+def test_puuttuva_ehdotusmaara(client):
+    """Puuttuva ehdotusmäärä käyttää oletusarvoa 5."""
+    response = client.post(
+        "/",
+        data={"sana": "kisaa"}
+    )
+
+    assert response.status_code == 200
+    assert 'value="5" selected' in response.get_data(as_text=True)
+
+
+def test_oikein_kirjoitettu_sana_ei_ole_ehdotuksissa(client, monkeypatch):
+    """Oikein kirjoitettua sanaa ei näytetä korjausehdotuksissa."""
+    kutsut = []
+
+    def korvaa_haku(syote, sanat, maara):
+        kutsut.append(maara)
+        return [
+            (0, "kissa"),
+            (1, "kisa"),
+            (2, "koira")
+        ]
+
+    monkeypatch.setattr(
+        flask_app,
+        "etsi_parhaat_ehdotukset",
+        korvaa_haku
+    )
+
+    response = client.post(
+        "/",
+        data={"sana": "kissa", "maara": "5"}
+    )
+
+    html = response.get_data(as_text=True)
+
+    assert response.status_code == 200
+    assert kutsut == [6]
+    assert "kisa" in html
+    assert "koira" in html
