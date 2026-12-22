@@ -21,6 +21,8 @@ Sanakirjahaun testeissä tarkistetaan lähimpien korjausehdotusten löytyminen, 
 
 Flask-käyttöliittymän testeissä tarkistetaan etusivun latautuminen, tyhjän syötteen käsittely, oikein kirjoitetun sanan tunnistaminen sekä korjausehdotusten määrän valinta (5, 10 ja 15).
 
+Komentorivikäyttöliittymän (`main.py`) testeissä tarkistetaan käyttäjän syötteen vastaanottaminen, korjausehdotusten tulostaminen etäisyyksineen sekä tilanne, jossa ehdotuksia ei löydy.
+
 ## Testien suorittaminen
 
 Projektin riippuvuudet asennetaan komennolla:
@@ -44,9 +46,9 @@ poetry run coverage run --branch --source=src -m pytest
 poetry run coverage report -m
 ```
 
-Viimeisimmässä raportoidussa mittauksessa kokonaiskattavuus oli 88 %.
+Viimeisimmässä raportoidussa mittauksessa kokonaiskattavuus oli **97 %**.
 
-<img width="1138" height="503" alt="image" src="https://github.com/user-attachments/assets/dcb324e7-0ef2-46cf-bbaf-cfc2dad41d27" />
+<img width="1132" height="428" alt="image" src="https://github.com/user-attachments/assets/ef7856ff-d11a-40cc-b737-38220066aa80" />
 
 
 
